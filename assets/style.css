@@ -655,3 +655,16 @@ h2.sec:has(.sec-count) { gap: 0; }
   .nav-links { overflow-x: auto; scrollbar-width: none; -webkit-mask-image: linear-gradient(to right, #000 82%, transparent); mask-image: linear-gradient(to right, #000 82%, transparent); padding-right: 1.25rem; }
   .nav-links::-webkit-scrollbar { display: none; }
 }
+
+/* six link buttons (with Scopus) */
+@media (min-width: 960px) {
+  .links { gap: .4rem; }
+  .links a { padding: .32rem .7rem; }
+  .profile { gap: 2.5rem; }
+}
+/* tablets & small laptops: neat 3 x 2 grid instead of a broken row */
+@media (min-width: 681px) and (max-width: 959px) {
+  .links { display: grid; grid-template-columns: repeat(3, 1fr); gap: .45rem; }
+  .links a { justify-content: center; }
+  .links .long { display: none; }
+}

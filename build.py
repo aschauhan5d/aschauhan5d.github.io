@@ -134,7 +134,7 @@ def cache_bust(page):
     def ver(name):
         f = ROOT / "assets" / name
         return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else "1"
-    return re.sub(r'(assets/(style\.css|theme\.js))(\?v=\w+)?',
+    return re.sub(r'(assets/(style\.css|home\.css|theme\.js))(\?v=\w+)?',
                   lambda m: f"{m.group(1)}?v={ver(m.group(2))}", page)
 
 
@@ -188,7 +188,7 @@ posts.sort(key=lambda p: p["date"] or date.min, reverse=True)
 
 # ── post pages ───────────────────────────────────────────────────────────
 POST_TEMPLATE = """<!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -331,6 +331,20 @@ def _val(d, *keys):
     return d if isinstance(d, str) else ""
 
 
+def tidy_name(n):
+    """'Chauhan, A.S.' -> 'A.S. Chauhan'; my own name always written in full."""
+    m = re.match(r"^\s*([^,]+),\s*(.+?)\s*$", n)
+    if m:
+        n = f"{m.group(2)} {m.group(1)}"
+    if re.match(r"^A\.?\s*S?\.?\s*Chauhan$", n.strip()) or n.strip() in MY_NAMES:
+        return AUTHOR
+    return FULL_NAMES.get(n.strip(), n.strip())
+
+
+# co-authors whose full names should be shown instead of initials
+FULL_NAMES = {"V. Mittal": "Varsha Mittal"}
+
+
 def orcid_pubs():
     out = []
     try:
@@ -355,7 +369,7 @@ def orcid_pubs():
         if year:
             p["year"] = year
         names = [_val(c, "credit-name", "value") for c in (w.get("contributors") or {}).get("contributor") or []]
-        p["authors"] = ", ".join(n for n in names if n) or AUTHOR
+        p["authors"] = ", ".join(tidy_name(n) for n in names if n) or AUTHOR
         for x in (w.get("external-ids") or {}).get("external-id") or []:
             kind, value = x.get("external-id-type"), x.get("external-id-value") or ""
             if kind == "doi" and value and "doi" not in p:
@@ -412,42 +426,53 @@ def make_bibtex(p):
     return f"@{kind}{{{key},\n{body}\n}}"
 
 
+def pub_abbr(p):
+    """Short venue name for the coloured badge, e.g. CVPR, CHANDICON."""
+    if p.get("abbr"):
+        return p["abbr"]
+    v = p.get("venue", "")
+    m = re.search(r"\(([A-Za-z][A-Za-z0-9&\- ]{1,15})\)", v)
+    if m:
+        return m.group(1).upper()
+    for w in re.findall(r"[A-Za-z][A-Za-z0-9]+", v):
+        if w.upper() in ("IEEE", "ACM", "IEEE/CVF", "INTERNATIONAL"):
+            continue
+        if (w.isupper() and len(w) >= 3) or re.search(r"con$", w, re.I):
+            return w.upper()
+    return {"journal": "Journal", "conference": "Conference", "preprint": "Preprint",
+            "chapter": "Chapter"}.get(p.get("type", "").lower(), "Paper")
+
+
 def pub_html(p):
     link = p.get("pdf") or p.get("arxiv") or p.get("doi") or p.get("project")
     title = (f'<a class="pub-title" href="{esc(link)}" target="_blank" rel="noopener">{esc(p["title"])}</a>'
              if link else f'<span class="pub-title">{esc(p["title"])}</span>')
-    award = f'<span class="badge">{esc(p["award"])}</span>' if p.get("award") else ""
     venue = f'<em>{esc(p.get("venue", ""))}</em>' if p.get("venue") else ""
     if p.get("year"):
         venue = f"{venue}, {esc(str(p['year']))}" if venue else esc(str(p["year"]))
-    links = "".join(
-        f'<a href="{esc(p[k])}" target="_blank" rel="noopener">{label}</a>'
-        for k, label in (("pdf", "PDF"), ("arxiv", "arXiv"), ("code", "Code"),
-                         ("project", "Project page"), ("doi", "DOI"))
-        if p.get(k) and p[k] != "#"
-    )
+    award = f'<div class="pub-award">{esc(p["award"])}</div>' if p.get("award") else ""
+    abstract = p.get("abstract") or p.get("tldr") or ""
+    uid = re.sub(r"[^a-z0-9]", "", p["title"].lower())[:24]
+    buttons = []
+    if abstract:
+        buttons.append(f'<button type="button" data-toggle="abstract" aria-expanded="false" aria-controls="abs-{uid}">Abs</button>')
+    buttons.append(f'<button type="button" data-toggle="bib" aria-expanded="false" aria-controls="bib-{uid}">Bib</button>')
+    buttons += [f'<a href="{esc(p[k])}" target="_blank" rel="noopener">{label}</a>'
+                for k, label in (("pdf", "PDF"), ("arxiv", "arXiv"), ("doi", "DOI"), ("code", "Code"),
+                                 ("project", "Website"), ("slides", "Slides"), ("poster", "Poster"))
+                if p.get(k) and p[k] != "#"]
     bib = esc(p.get("bibtex") or make_bibtex(p))
-    links += f'<details><summary>BibTeX</summary><pre class="bibtex">{bib}</pre></details>'
-    kind = {"journal": "Journal", "conference": "Conference", "preprint": "Preprint",
-            "chapter": "Book chapter"}.get(p.get("type", "").lower(), "")
-    pubr = next((x for x in ("IEEE", "ACM", "Springer", "Elsevier", "Wiley", "MDPI")
-                 if x.lower() in (p.get("venue", "") + " " + p.get("doi", "")).lower()
-                 or (x == "IEEE" and "10.1109/" in p.get("doi", ""))), "")
-    tag = " · ".join(x for x in (kind, pubr) if x)
-    tag_html = f'<span class="pub-type">{esc(tag)}</span>\n          ' if tag else ""
-    thumb = (f'<img class="pub-thumb" src="{esc(p["image"])}" alt="" loading="lazy" />'
-             if p.get("image") else "")
-    ptype = pub_type_of(p)
-    classes = "pub" + ("" if thumb else " no-thumb") + (" highlight" if p.get("highlight", "").lower() == "true" else "")
+    preview = (f'<img class="pub-preview" src="{esc(p["image"])}" alt="" loading="lazy" />' if p.get("image") else "")
     return f"""
-      <article class="{classes}" data-type="{ptype}">
-        {thumb}
-        <div>
-          {tag_html}{title}{award}
+      <article class="pub" data-type="{pub_type_of(p)}">
+        <div class="pub-abbr"><abbr class="badge" title="{esc(p.get('venue', ''))}">{esc(pub_abbr(p))}</abbr>{preview}</div>
+        <div class="pub-body">
+          {title}
           <div class="pub-authors">{bold_me(p.get("authors", ""))}</div>
-          <div class="pub-venue">{venue}</div>
-          {f'<p class="pub-tldr">{inline_md(p["tldr"])}</p>' if p.get("tldr") else ""}
-          <div class="pub-links">{links}</div>
+          <div class="pub-venue">{venue}</div>{award}
+          <div class="pub-links">{"".join(buttons)}</div>
+          {f'<div class="pub-box abstract" id="abs-{uid}" hidden>{inline_md(abstract)}</div>' if abstract else ""}
+          <div class="pub-box bib" id="bib-{uid}" hidden><pre class="bibtex">{bib}</pre></div>
         </div>
       </article>"""
 
@@ -474,8 +499,7 @@ def pub_filters(pubs):
 
 
 if pubs:
-    pubs_html = (pub_filters(pubs)
-                 + "".join(pub_html(p) for p in pubs))
+    pubs_html = "".join(pub_html(p) for p in pubs)
 else:
     pubs_html = """
       <div class="empty-card">Papers will appear here as they are published — see also my <a href="https://orcid.org/0009-0005-3507-6499" target="_blank" rel="noopener">ORCID</a> record.</div>"""

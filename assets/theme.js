@@ -10,8 +10,8 @@
   function current() { return root.getAttribute('data-theme') || (media.matches ? 'dark' : 'light'); }
 
   var s = saved();
-  // White (light) theme by default; dark only after the visitor picks it with the button.
-  root.setAttribute('data-theme', s === 'dark' ? 'dark' : 'light');
+  // Dark theme by default; light only after the visitor picks it with the button.
+  root.setAttribute('data-theme', s === 'light' ? 'light' : 'dark');
 
   function sync() {
     var dark = current() === 'dark';

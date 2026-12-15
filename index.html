@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="dark">
 
 <head>
   <meta charset="UTF-8" />
@@ -10,7 +10,7 @@
   <meta name="author" content="Abhishek Singh Chauhan" />
   <link rel="canonical" href="https://aschauhan5d.github.io/" />
   <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#121416" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#1c1c1d" media="(prefers-color-scheme: dark)" />
 
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Abhishek Singh Chauhan" />
@@ -24,11 +24,11 @@
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=Nunito+Sans:ital,opsz,wght@0,6..12,300..800;1,6..12,400&family=JetBrains+Mono:wght@400&display=swap"
-    rel="stylesheet" />
-  <link rel="stylesheet" href="assets/style.css?v=0af1dc96" />
-  <script src="assets/theme.js?v=455b5b2e"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Slab:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css" />
+  <link rel="stylesheet" href="assets/home.css?v=034bbd28" />
+  <script src="assets/theme.js?v=6c16a2e4"></script>
 
   <script type="application/ld+json">
   {
@@ -54,74 +54,70 @@
   }
   </script>
 </head>
-
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <nav class="nav" aria-label="Sections">
+  <!-- ═══════════ TOP BAR ═══════════ -->
+  <header class="nav">
     <div class="nav-inner">
-      <a class="nav-name" href="#about">Abhishek Singh Chauhan</a>
-      <div class="nav-links">
-        <a href="#about" class="on">About</a>
-        <a href="#news" hidden>News</a>
-        <a href="#publications">Publications</a>
-        <a href="#research" hidden>Research</a>
-        <a href="#education">Education</a>
-        <a href="#writing" hidden>Writing</a>
-      </div>
-      <a class="nav-mail" href="mailto:aschauhan5d@gmail.com">aschauhan5d@gmail.com</a>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.2M12 19.8V22M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2 12h2.2M19.8 12H22M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"/></svg>
+      <a class="nav-name" href="#about"><b>Abhishek</b> Singh Chauhan</a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span><span></span>
       </button>
+      <nav class="nav-links" id="nav-links" aria-label="Sections">
+        <a href="#about" class="on">about</a>
+        <a href="#news" hidden>news</a>
+        <a href="#publications">publications</a>
+        <a href="#research" hidden>projects</a>
+        <a href="#education">education</a>
+        <a href="#writing" hidden>blog</a>
+        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
+          <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
+        </button>
+      </nav>
     </div>
-  </nav>
+  </header>
 
   <main class="wrap" id="main">
 
     <!-- ═══════════ ABOUT ═══════════ -->
-    <section id="about" style="margin-top:0" aria-label="About">
-      <div class="profile">
-        <div>
-          <h1>Abhishek Singh Chauhan</h1>
-          <p class="role"><strong>PhD Research Scholar</strong><br />
-            Department of Computer Application<br />
-            Graphic Era Deemed to be University, Dehradun, India</p>
-          <p class="status"><span class="dot" aria-hidden="true"></span><span>Open to research collaborations · <a href="mailto:aschauhan5d@gmail.com">get in touch</a></span></p>
+    <section id="about" aria-label="About">
+      <h1 class="name"><b>Abhishek</b> Singh Chauhan</h1>
+      <p class="desc">PhD Research Scholar · Department of Computer Application · Graphic Era Deemed to be University, Dehradun, India</p>
 
-          <div class="bio">
-            <p>I am a machine learning researcher and PhD research scholar. I work on
-              <strong>embodied vision AI</strong> and <strong>autonomous vehicles</strong>.</p>
-          </div>
-
-          <div class="links">
-            <a href="mailto:aschauhan5d@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Email</a>
-            <!-- CV:START --><!-- CV:END -->
-            <a href="https://scholar.google.com/citations?user=pySsaTEAAAAJ&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2.5 9 2.5 12 0v-5"/></svg><span><span class="long">Google </span>Scholar</span></a>
-            <a href="https://orcid.org/0009-0005-3507-6499" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 8.5v7M12 8.5h1.5a3.5 3.5 0 0 1 0 7H12z"/></svg>ORCID</a>
-            <a href="https://www.scopus.com/authid/detail.uri?authorId=61106466800" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15 9.2c-.6-.9-1.7-1.4-3-1.4-1.8 0-3 1-3 2.2 0 2.9 6 1.6 6 4.4 0 1.3-1.3 2.3-3.1 2.3-1.4 0-2.6-.6-3.1-1.6"/></svg>Scopus</a>
-            <a href="https://github.com/aschauhan5d" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>GitHub</a>
-            <a href="https://linkedin.com/in/aschauhan5d" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10v6M8 7.5v.01M12 16v-3.5a2 2 0 0 1 4 0V16M12 10v6"/></svg>LinkedIn</a>
-          </div>
-        </div>
-
-        <aside class="profile-side">
+      <div class="about">
+        <figure class="profile">
           <!-- PHOTO:START --><img class="photo" src="assets/photo.jpg" alt="Photo of Abhishek Singh Chauhan" width="200" height="200" /><!-- PHOTO:END -->
-          <p class="contact">aschauhan5d [at] gmail.com<br />Dehradun, India</p>
-        </aside>
+          <figcaption>Dehradun, India<br /><a href="mailto:aschauhan5d@gmail.com">aschauhan5d@gmail.com</a></figcaption>
+        </figure>
+
+        <div class="bio">
+          <p>I am a machine learning researcher and PhD research scholar in the Department of Computer Application at
+            <a href="https://geu.ac.in/" target="_blank" rel="noopener">Graphic Era Deemed to be University</a>, Dehradun.
+            I work on <strong>embodied vision AI</strong> and <strong>autonomous vehicles</strong>: building systems that
+            can see their surroundings, understand them, and act in the real world.</p>
+          <p><strong>Research interests:</strong> embodied AI, computer vision, autonomous vehicles, vision-language
+            models, vision-language-action (VLA) models and machine learning.</p>
+          <p class="status"><span class="dot" aria-hidden="true"></span><span>Open to research collaborations · <a href="mailto:aschauhan5d@gmail.com">get in touch</a></span></p>
+        </div>
       </div>
 
-      <div class="interests">
-        <span class="interests-label">Research interests</span>
-        <ul class="chips">
-          <li>Embodied AI</li><li>Computer Vision</li><li>Autonomous Vehicles</li><li>Vision-Language Models</li><li>Vision-Language-Action Models</li><li>Machine Learning</li>
-        </ul>
+      <div class="social" aria-label="Profiles">
+        <a href="mailto:aschauhan5d@gmail.com" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span class="sr">Email</span></a>
+        <!-- CV:START --><!-- CV:END -->
+        <a href="https://scholar.google.com/citations?user=pySsaTEAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i><span class="sr">Google Scholar</span></a>
+        <a href="https://orcid.org/0009-0005-3507-6499" target="_blank" rel="noopener" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i><span class="sr">ORCID</span></a>
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=61106466800" target="_blank" rel="noopener" title="Scopus"><i class="ai ai-scopus" aria-hidden="true"></i><span class="sr">Scopus</span></a>
+        <a href="https://github.com/aschauhan5d" target="_blank" rel="noopener" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span class="sr">GitHub</span></a>
+        <a href="https://linkedin.com/in/aschauhan5d" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span class="sr">LinkedIn</span></a>
       </div>
+      <p class="contact-note">The best way to reach me is by email.</p>
     </section>
 
     <!-- ═══════════ NEWS ═══════════ -->
+    <!-- Add items in news.md -->
     <section id="news" hidden aria-labelledby="news-h">
-      <h2 class="sec" id="news-h">News</h2>
+      <h2 class="sec" id="news-h">news</h2>
       <ul class="news">
         <!-- NEWS:START -->
         <li><time></time><span>No news yet.</span></li>
@@ -130,72 +126,83 @@
     </section>
 
     <!-- ═══════════ PUBLICATIONS ═══════════ -->
+    <!-- Filled automatically from ORCID; extra papers / details go in publications.md -->
     <section id="publications" aria-labelledby="pub-h">
-      <h2 class="sec" id="pub-h">Publications<span class="sec-count">1 paper</span></h2>
+      <h2 class="sec" id="pub-h">publications</h2>
       <!-- PUBLICATIONS:START -->
-      <div class="pub-filters" role="group" aria-label="Filter publications"><button type="button" class="pf on" data-filter="all" aria-pressed="true">All<span class="pf-n">1</span></button><button type="button" class="pf" data-filter="conference" aria-pressed="false">Conference<span class="pf-n">1</span></button></div>
-      <article class="pub no-thumb" data-type="conference">
-        
-        <div>
-          <span class="pub-type">Conference · IEEE</span>
+      <article class="pub" data-type="conference">
+        <div class="pub-abbr"><abbr class="badge" title="2026 IEEE Chandigarh Subsection International Conference Emerging Technologies Shaping Tomorrow Chandicon 2026">CHANDICON</abbr></div>
+        <div class="pub-body">
           <a class="pub-title" href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">DualGateNet: Explainable Pneumo 16 L Hybrid SE-ResNet50 and Vision Transformer Learnable Fusion</a>
-          <div class="pub-authors">Chauhan, A.S., Mittal, V.</div>
+          <div class="pub-authors"><span class="me">Abhishek Singh Chauhan</span>, Varsha Mittal</div>
           <div class="pub-venue"><em>2026 IEEE Chandigarh Subsection International Conference Emerging Technologies Shaping Tomorrow Chandicon 2026</em>, 2026</div>
+          <div class="pub-links"><button type="button" data-toggle="bib" aria-expanded="false" aria-controls="bib-dualgatenetexplainablepn">Bib</button><a href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">DOI</a></div>
           
-          <div class="pub-links"><a href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">DOI</a><details><summary>BibTeX</summary><pre class="bibtex">@inproceedings{chauhan2026dualgatenet,
+          <div class="pub-box bib" id="bib-dualgatenetexplainablepn" hidden><pre class="bibtex">@inproceedings{chauhan2026dualgatenet,
   title    = {{DualGateNet: Explainable Pneumo 16 L Hybrid SE-ResNet50 and Vision Transformer Learnable Fusion}},
-  author   = {Chauhan and A.S. and Mittal and V.},
+  author   = {Abhishek Singh Chauhan and Varsha Mittal},
   booktitle= {2026 IEEE Chandigarh Subsection International Conference Emerging Technologies Shaping Tomorrow Chandicon 2026},
   year     = {2026},
   doi      = {10.1109/CHANDICON70877.2026.11767777}
-}</pre></details></div>
+}</pre></div>
         </div>
       </article>
       <!-- PUBLICATIONS:END -->
     </section>
 
-    <!-- ═══════════ RESEARCH ═══════════ -->
+    <!-- ═══════════ PROJECTS ═══════════ -->
     <section id="research" hidden aria-labelledby="research-h">
-      <h2 class="sec" id="research-h">Research Projects</h2>
+      <h2 class="sec" id="research-h">projects</h2>
       <!-- RESEARCH:START --><!-- RESEARCH:END -->
     </section>
 
     <!-- ═══════════ EDUCATION ═══════════ -->
     <section id="education" aria-labelledby="edu-h">
-      <h2 class="sec" id="edu-h">Education</h2>
-      <!-- To use the real logo: put it in assets/logos/ and replace <span class="aff-mono">GEU</span>
-           with <img class="aff-logo" src="assets/logos/geu.png" alt="" /> -->
-      <ul class="affs">
-        <li class="aff">
-          <img class="aff-logo" src="assets/logos/geu.png" alt="Graphic Era Deemed to be University logo" width="56" height="56" />
-          <span class="aff-text">
-            <span class="aff-name">Ph.D., Computer Application</span>
-            <span class="aff-role">Graphic Era Deemed to be University, Dehradun, India</span>
-          </span>
-          <span class="aff-when">2026 – present</span>
+      <h2 class="sec" id="edu-h">education</h2>
+      <ul class="edu">
+        <li>
+          <img class="edu-logo" src="assets/logos/geu.png" alt="Graphic Era Deemed to be University logo" width="52" height="52" />
+          <div class="edu-text">
+            <div class="edu-title">Ph.D., Computer Application</div>
+            <div class="edu-sub">Graphic Era Deemed to be University, Dehradun, India</div>
+          </div>
+          <div class="edu-when">2026 – present</div>
         </li>
       </ul>
     </section>
 
-    <!-- ═══════════ WRITING ═══════════ -->
+    <!-- ═══════════ BLOG ═══════════ -->
     <section id="writing" hidden aria-labelledby="writing-h">
-      <h2 class="sec" id="writing-h">Writing</h2>
-      <p class="sec-tagline">Notes from the lab: tutorials, paper walkthroughs and things I learn along the way.</p>
+      <h2 class="sec" id="writing-h">blog</h2>
       <ul class="posts">
         <!-- POSTS:START -->
         <li>No posts yet.</li>
         <!-- POSTS:END -->
       </ul>
     </section>
-
-    <footer class="footer">
-      <span>© <span id="year">2026</span> Abhishek Singh Chauhan · Built with curiosity and a lot of GPU hours</span>
-      <span><!-- UPDATED:START -->Last updated December 2026<!-- UPDATED:END --><span class="visits" id="visits" hidden></span></span>
-    </footer>
   </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <span>© Copyright <span id="year">2026</span> Abhishek Singh Chauhan. Design based on <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a>.</span>
+      <span><!-- UPDATED:START -->Last updated December 2026<!-- UPDATED:END --><span class="visits" id="visits" hidden></span></span>
+    </div>
+  </footer>
 
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // phone menu
+    const navBtn = document.getElementById('nav-toggle'), navLinks = document.getElementById('nav-links');
+    navBtn.addEventListener('click', () => {
+      const open = navLinks.classList.toggle('open');
+      navBtn.setAttribute('aria-expanded', open);
+    });
+    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
+      navLinks.classList.remove('open'); navBtn.setAttribute('aria-expanded', false);
+    }));
+
+    // highlight the section you are reading
     const links = [...document.querySelectorAll('.nav-links a:not([hidden])')];
     const sections = links.map(a => document.querySelector(a.getAttribute('href')));
     function updateNav() {
@@ -206,44 +213,37 @@
       links.forEach((a, i) => a.classList.toggle('on', i === cur));
     }
     window.addEventListener('scroll', updateNav, { passive: true });
+    updateNav();
+
+    // ABS / BIB buttons open their box (one at a time per paper)
+    document.querySelectorAll('.pub-links [data-toggle]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const pub = btn.closest('.pub'), box = pub.querySelector('.' + btn.dataset.toggle);
+        const willOpen = box.hidden;
+        pub.querySelectorAll('.pub-box').forEach(b => b.hidden = true);
+        pub.querySelectorAll('[data-toggle]').forEach(b => b.setAttribute('aria-expanded', false));
+        box.hidden = !willOpen; btn.setAttribute('aria-expanded', willOpen);
+      });
+    });
     document.querySelectorAll('pre.bibtex').forEach(pre => {
       const b = document.createElement('button');
-      b.type = 'button'; b.className = 'bib-copy'; b.textContent = 'Copy';
+      b.type = 'button'; b.className = 'bib-copy'; b.textContent = 'copy';
       const text = pre.textContent;
       b.onclick = () => {
-        const done = () => { b.textContent = 'Copied ✓'; setTimeout(() => b.textContent = 'Copy', 1500); };
+        const done = () => { b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'copy', 1500); };
         if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
         else { const r = document.createRange(); r.selectNodeContents(pre); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); done(); }
       };
       pre.prepend(b);
     });
-    updateNav();
-
-    // Publication filter buttons (All / Conference / Journal ...)
-    document.querySelectorAll('.pub-filters .pf').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const f = btn.dataset.filter;
-        document.querySelectorAll('.pub-filters .pf').forEach(b => {
-          b.classList.toggle('on', b === btn); b.setAttribute('aria-pressed', b === btn);
-        });
-        document.querySelectorAll('#publications .pub').forEach(a => {
-          a.hidden = !(f === 'all' || a.dataset.type === f);
-        });
-      });
-    });
 
     // Visitor count shown in the footer (appears once GoatCounter is set up)
     fetch('https://aschauhan5d.goatcounter.com/counter/TOTAL.json')
       .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => {
-        const el = document.getElementById('visits');
-        el.textContent = d.count + ' visits';
-        el.hidden = false;
-      })
+      .then(d => { const el = document.getElementById('visits'); el.textContent = d.count + ' visits'; el.hidden = false; })
       .catch(() => {});
   </script>
   <!-- Visitor counter (GoatCounter: free, no cookies). Stats: https://aschauhan5d.goatcounter.com -->
   <script data-goatcounter="https://aschauhan5d.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
-
 </html>

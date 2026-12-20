@@ -9,3 +9,9 @@
 
 # - date: "2026"
 #   text: "Started my PhD in Computer Application at Graphic Era Deemed to be University, Dehradun, working on Vision Transformers for medical image segmentation."
+
+- date: "August 2026"
+  text: "Our paper **DualGateNet** on explainable pneumonia detection was published at [IEEE CHANDICON 2026](https://doi.org/10.1109/CHANDICON70877.2026.11767777), Chandigarh."
+
+- date: "2026"
+  text: "Started my PhD at Graphic Era Deemed to be University, Dehradun, working on embodied vision AI and autonomous vehicles."

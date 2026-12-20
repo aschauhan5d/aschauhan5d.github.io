@@ -66,7 +66,7 @@
       </button>
       <nav class="nav-links" id="nav-links" aria-label="Sections">
         <a href="#about" class="on">about</a>
-        <a href="#news" hidden>news</a>
+        <a href="#news">news</a>
         <a href="#publications">publications</a>
         <a href="#research" hidden>projects</a>
         <a href="#education">education</a>
@@ -83,7 +83,7 @@
     <!-- ═══════════ ABOUT ═══════════ -->
     <section id="about" aria-label="About">
       <h1 class="name"><b>Abhishek</b> Singh Chauhan</h1>
-      <p class="desc">PhD Research Scholar · Department of Computer Application · Graphic Era Deemed to be University, Dehradun, India</p>
+      <p class="desc">PhD Research Scholar · Graphic Era Deemed to be University, Dehradun</p>
 
       <div class="about">
         <figure class="profile">
@@ -116,11 +116,12 @@
 
     <!-- ═══════════ NEWS ═══════════ -->
     <!-- Add items in news.md -->
-    <section id="news" hidden aria-labelledby="news-h">
+    <section id="news" aria-labelledby="news-h">
       <h2 class="sec" id="news-h">news</h2>
       <ul class="news">
         <!-- NEWS:START -->
-        <li><time></time><span>No news yet.</span></li>
+        <li><time>Aug 2026</time><span>Our paper <strong>DualGateNet</strong> on explainable pneumonia detection was published at <a href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">IEEE CHANDICON 2026</a>, Chandigarh.</span></li>
+        <li><time>2026</time><span>Started my PhD at Graphic Era Deemed to be University, Dehradun, working on embodied vision AI and autonomous vehicles.</span></li>
         <!-- NEWS:END -->
       </ul>
     </section>
@@ -131,19 +132,20 @@
       <h2 class="sec" id="pub-h">publications</h2>
       <!-- PUBLICATIONS:START -->
       <article class="pub" data-type="conference">
-        <div class="pub-abbr"><abbr class="badge" title="2026 IEEE Chandigarh Subsection International Conference Emerging Technologies Shaping Tomorrow Chandicon 2026">CHANDICON</abbr></div>
+        <div class="pub-abbr"><abbr class="badge" title="IEEE CHANDICON, Chandigarh, India">CHANDICON</abbr></div>
         <div class="pub-body">
           <a class="pub-title" href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">DualGateNet: Explainable Pneumo 16 L Hybrid SE-ResNet50 and Vision Transformer Learnable Fusion</a>
           <div class="pub-authors"><span class="me">Abhishek Singh Chauhan</span>, Varsha Mittal</div>
-          <div class="pub-venue"><em>2026 IEEE Chandigarh Subsection International Conference Emerging Technologies Shaping Tomorrow Chandicon 2026</em>, 2026</div>
-          <div class="pub-links"><button type="button" data-toggle="bib" aria-expanded="false" aria-controls="bib-dualgatenetexplainablepn">Bib</button><a href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">DOI</a></div>
-          
+          <div class="pub-venue"><em>IEEE CHANDICON, Chandigarh, India</em>, 2026</div>
+          <div class="pub-links"><button type="button" data-toggle="abstract" aria-expanded="false" aria-controls="abs-dualgatenetexplainablepn">Abs</button><button type="button" data-toggle="bib" aria-expanded="false" aria-controls="bib-dualgatenetexplainablepn">Bib</button><a href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">DOI</a></div>
+          <div class="pub-box abstract" id="abs-dualgatenetexplainablepn" hidden>Automated pneumonia detection from chest radiographs (CXRs) is clinically critical yet challenging. CNNs capture local texture patterns effectively while Vision Transformers (ViTs) model global dependencies; neither alone provides the complementary insight needed for reliable clinical deployment. We present DualGateNet, a dual-branch architecture fusing an SE-ResNet50 CNN branch with a ViT-B/16 branch via a learnable softmax fusion gate (α, β), α + β = 1, learned entirely from data. Explainability is delivered through a dual-stream XAI pipeline: Grad-CAM++ on the CNN branch and Attention Rollout on the ViT branch. A novel Cross-Branch Consistency Loss (λ = 0.1) aligns both saliency streams spatially during training. On the Kermany dataset (5,856 images), DualGateNet achieves 87.98% accuracy and AUC-ROC 0.9673 (weighted F1 0.8745), outperforming all CNN-only baselines on AUC (ResNet50 0.9330, DenseNet121 0.9414, EfficientNetB0 0.9428) and standalone ViT-B/16 (0.9592). The learned gate converges to α_CNN = 0.5399, β_ViT = 0.4601. At Youden&#x27;s J threshold (0.9722), accuracy reaches 93.27% with sensitivity 0.9718 and specificity 0.8675.</div>
           <div class="pub-box bib" id="bib-dualgatenetexplainablepn" hidden><pre class="bibtex">@inproceedings{chauhan2026dualgatenet,
-  title    = {{DualGateNet: Explainable Pneumo 16 L Hybrid SE-ResNet50 and Vision Transformer Learnable Fusion}},
-  author   = {Abhishek Singh Chauhan and Varsha Mittal},
-  booktitle= {2026 IEEE Chandigarh Subsection International Conference Emerging Technologies Shaping Tomorrow Chandicon 2026},
-  year     = {2026},
-  doi      = {10.1109/CHANDICON70877.2026.11767777}
+  title     = {DualGateNet: Explainable Pneumo 16 L Hybrid SE-ResNet50 and Vision Transformer Learnable Fusion},
+  author    = {Chauhan, Abhishek Singh and Mittal, Varsha},
+  booktitle = {2026 IEEE Chandigarh Subsection International Conference (CHANDICON)},
+  address   = {Chandigarh, India},
+  year      = {2026},
+  doi       = {10.1109/CHANDICON70877.2026.11767777}
 }</pre></div>
         </div>
       </article>

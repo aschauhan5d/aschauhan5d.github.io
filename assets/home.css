@@ -256,3 +256,42 @@ a.pub-title:hover { color: var(--theme); }
 @keyframes dot-glow { 0%, 100% { opacity: 0; } 50% { opacity: .3; } }
 @media print { .nav, .social, .pub-links, .status { display: none; } }
 
+
+/* ── professional polish ── */
+body { font-weight: 400; color: var(--text); }
+:root { --text: #1f2328; --text-light: #59636e; }
+:root[data-theme="dark"] { --text: #e6e6e6; --text-light: #a3a3a3; }
+.nav-name { font-weight: 500; font-size: 17px; }
+.nav-links a { font-size: 15px; }
+.name { font-weight: 500; font-size: 2.3rem; letter-spacing: -.01em; }
+.desc { font-size: 16px; color: var(--text-light); margin-bottom: 1.6rem; }
+.bio p { text-align: left; line-height: 1.7; }
+.social { gap: .35rem 1.3rem; }
+.social a { font-size: 1.6rem; color: var(--text-light); }
+.social a:hover { color: var(--theme); }
+h2.sec {
+  font: 600 13px/1 var(--sans); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--text-light); padding-bottom: .7rem; border-bottom: 1px solid var(--divider); margin-bottom: 1.2rem;
+}
+section + section { margin-top: 2.6rem; }
+.badge { width: auto; display: inline-block; padding: .38rem .6rem; font-size: 11px; letter-spacing: .04em; border-radius: 3px; }
+.pub { grid-template-columns: 120px minmax(0, 1fr); }
+.pub-authors .me { font-style: normal; font-weight: 600; text-decoration: none; }
+.pub-links a, .pub-links button { border-color: var(--divider); color: var(--text-light); }
+.news time { font-weight: 500; color: var(--text-light); }
+.news li { grid-template-columns: 110px minmax(0, 1fr); }
+@media (max-width: 767px) { .pub { grid-template-columns: minmax(0, 1fr); } .name { font-size: 1.9rem; } }
+.bio .social { justify-content: flex-start; padding-top: .4rem; clear: none; }
+@media (max-width: 767px) { .bio .social { justify-content: center; padding-top: .6rem; } }
+
+
+/* Himalaya ridges behind the top of the page (front ridge = page colour, so it melts into the page) */
+:root { --m1: #e3eaf2; --m2: #d3deea; --m3: #e6edf4; --m4: var(--bg); }
+:root[data-theme="dark"] { --m1: #2a323c; --m2: #252c35; --m3: #20252c; --m4: var(--bg); }
+.mountains { position: absolute; left: 0; right: 0; top: var(--nav-h); height: 300px; z-index: 0; pointer-events: none; overflow: hidden;
+  background: linear-gradient(to bottom, color-mix(in srgb, var(--m1) 55%, var(--bg)) 0%, var(--bg) 70%); }
+.mountains .peaks { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
+.peaks .m1 { fill: var(--m1); } .peaks .m2 { fill: var(--m2); } .peaks .m3 { fill: var(--m3); } .peaks .m4 { fill: var(--m4); }
+.wrap { position: relative; z-index: 1; }
+.nav { z-index: 50; }
+@media (max-width: 767px) { .mountains { height: 200px; } }

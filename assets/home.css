@@ -256,12 +256,3 @@ a.pub-title:hover { color: var(--theme); }
 @keyframes dot-glow { 0%, 100% { opacity: 0; } 50% { opacity: .3; } }
 @media print { .nav, .social, .pub-links, .status { display: none; } }
 
-/* logo column: same width for every degree, so the text lines up */
-.edu-logo-wrap { flex-shrink: 0; width: 116px; display: flex; justify-content: center; align-items: center; }
-.edu-logo-wide { height: 40px; width: auto; max-width: 116px; border-radius: 6px; background: #fff; }
-@media (max-width: 767px) {
-  .edu-logo-wrap { width: 92px; }
-  .edu-logo-wide { height: 32px; max-width: 92px; }
-  .edu-logo-wrap .edu-logo { width: 46px; height: 46px; }
-  .edu-when { margin-left: 108px; }
-}

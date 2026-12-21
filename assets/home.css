@@ -285,28 +285,10 @@ section + section { margin-top: 2.6rem; }
 @media (max-width: 767px) { .bio .social { justify-content: center; padding-top: .6rem; } }
 
 
-/* Himalaya ridges behind the top of the page (front ridge = page colour, so it melts into the page) */
-:root { --m1: #e3eaf2; --m2: #d3deea; --m3: #e6edf4; --m4: var(--bg); }
-:root[data-theme="dark"] { --m1: #2a323c; --m2: #252c35; --m3: #20252c; --m4: var(--bg); }
-.mountains { position: absolute; left: 0; right: 0; top: var(--nav-h); height: 300px; z-index: 0; pointer-events: none; overflow: hidden;
-  background: linear-gradient(to bottom, color-mix(in srgb, var(--m1) 55%, var(--bg)) 0%, var(--bg) 70%); }
-.mountains .peaks { position: absolute; left: 0; bottom: 0; width: 100%; height: 100%; }
-.peaks .m1 { fill: var(--m1); } .peaks .m2 { fill: var(--m2); } .peaks .m3 { fill: var(--m3); } .peaks .m4 { fill: var(--m4); }
-.wrap { position: relative; z-index: 1; }
-.nav { z-index: 50; }
-@media (max-width: 767px) { .mountains { height: 200px; } }
-
-/* snow caps, mist and sun/moon on the Himalaya ridges */
-.peaks .snow { fill: #ffffff; }
-.peaks .s1 { opacity: .85; } .peaks .s2 { opacity: .55; }
-.peaks .mist-a { stop-color: var(--bg); stop-opacity: 0; } .peaks .mist-b { stop-color: var(--bg); stop-opacity: .35; }
-.peaks .orb { fill: #ffe7b3; opacity: .7; }
-:root[data-theme="dark"] .peaks .snow { fill: #c9d6e6; }
-:root[data-theme="dark"] .peaks .s1 { opacity: .35; } :root[data-theme="dark"] .peaks .s2 { opacity: .2; }
-:root[data-theme="dark"] .peaks .orb { fill: #dfe8f3; opacity: .35; }
-:root { --m1: #cdd9e6; --m2: #dbe4ee; }
-:root[data-theme="dark"] { --m1: #313b47; --m2: #2a323c; }
 .profile img.photo { border-radius: 10px; }
 /* smaller profile photo */
 .profile { max-width: 200px; margin-left: 2.25rem; }
 @media (max-width: 767px) { .profile { width: 44%; max-width: 170px; margin: 0 auto 1.1rem; } }
+/* narrower reading column on laptops */
+.nav-inner, .wrap, .footer-inner { max-width: 780px; }
+.profile { max-width: 180px; }

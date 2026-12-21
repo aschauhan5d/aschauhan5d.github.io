@@ -295,3 +295,18 @@ section + section { margin-top: 2.6rem; }
 .wrap { position: relative; z-index: 1; }
 .nav { z-index: 50; }
 @media (max-width: 767px) { .mountains { height: 200px; } }
+
+/* snow caps, mist and sun/moon on the Himalaya ridges */
+.peaks .snow { fill: #ffffff; }
+.peaks .s1 { opacity: .85; } .peaks .s2 { opacity: .55; }
+.peaks .mist-a { stop-color: var(--bg); stop-opacity: 0; } .peaks .mist-b { stop-color: var(--bg); stop-opacity: .35; }
+.peaks .orb { fill: #ffe7b3; opacity: .7; }
+:root[data-theme="dark"] .peaks .snow { fill: #c9d6e6; }
+:root[data-theme="dark"] .peaks .s1 { opacity: .35; } :root[data-theme="dark"] .peaks .s2 { opacity: .2; }
+:root[data-theme="dark"] .peaks .orb { fill: #dfe8f3; opacity: .35; }
+:root { --m1: #cdd9e6; --m2: #dbe4ee; }
+:root[data-theme="dark"] { --m1: #313b47; --m2: #2a323c; }
+.profile img.photo { border-radius: 10px; }
+/* smaller profile photo */
+.profile { max-width: 200px; margin-left: 2.25rem; }
+@media (max-width: 767px) { .profile { width: 44%; max-width: 170px; margin: 0 auto 1.1rem; } }

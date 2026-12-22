@@ -292,3 +292,10 @@ section + section { margin-top: 2.6rem; }
 /* narrower reading column on laptops */
 .nav-inner, .wrap, .footer-inner { max-width: 780px; }
 .profile { max-width: 180px; }
+
+/* research interests as quiet tags */
+.tags { list-style: none; display: flex; flex-wrap: wrap; gap: .4rem; margin: .2rem 0 1.1rem; }
+.tags li { font-size: 13px; line-height: 1; padding: .42rem .65rem; border: 1px solid var(--divider); border-radius: 4px; color: var(--text-light); }
+.name { font-size: 2.4rem; }
+.pub { transition: background-color .15s; }
+@media (max-width: 767px) { .tags { justify-content: flex-start; } }

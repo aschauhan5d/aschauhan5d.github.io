@@ -325,3 +325,5 @@ section + section { margin-top: 2.6rem; }
   .news time { font-size: 13px; }
   .pub-title { font-size: 16px; line-height: 1.4; }
 }
+/* paper count next to the Publications heading: not needed */
+.sec-count { display: none; }

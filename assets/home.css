@@ -303,3 +303,6 @@ section + section { margin-top: 2.6rem; }
 .profile img.photo { aspect-ratio: 2 / 3; }
 .profile { max-width: 170px; }
 @media (max-width: 767px) { .profile { width: 40%; max-width: 150px; } }
+/* name in Hindi, next to the English name */
+.name-hi { display: block; margin-top: .35rem; font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
+  font-size: 1.35rem; font-weight: 400; color: var(--text-light); letter-spacing: 0; }

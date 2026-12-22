@@ -299,3 +299,7 @@ section + section { margin-top: 2.6rem; }
 .name { font-size: 2.4rem; }
 .pub { transition: background-color .15s; }
 @media (max-width: 767px) { .tags { justify-content: flex-start; } }
+/* portrait photo (no stretched background) */
+.profile img.photo { aspect-ratio: 2 / 3; }
+.profile { max-width: 170px; }
+@media (max-width: 767px) { .profile { width: 40%; max-width: 150px; } }

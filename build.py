@@ -402,7 +402,14 @@ def bold_me(authors):
         t = re.sub(rf"(?<![\w>]){re.escape(esc(n))}(?![\w<])", f'<span class="me">{esc(n)}</span>', t)
         if 'class="me"' in t:
             break
+    for name, url in AUTHOR_LINKS.items():   # co-authors get a link to their profile
+        t = re.sub(rf"(?<![\w>]){re.escape(esc(name))}(?![\w<])",
+                   f'<a href="{esc(url)}" target="_blank" rel="noopener">{esc(name)}</a>', t, count=1)
     return t
+
+
+# co-authors' profile links, shown in the author lists of papers
+AUTHOR_LINKS = {"Varsha Mittal": "https://scholar.google.com/citations?user=Ny9wUiIAAAAJ&hl=en"}
 
 
 def make_bibtex(p):

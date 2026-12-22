@@ -14,4 +14,4 @@
   text: "Our paper **DualGateNet** on explainable pneumonia detection was published at [IEEE CHANDICON 2026](https://doi.org/10.1109/CHANDICON70877.2026.11767777), Chandigarh."
 
 - date: "2026"
-  text: "Started my PhD at Graphic Era Deemed to be University, Dehradun, working on embodied vision AI and autonomous vehicles."
+  text: "Started my PhD at Graphic Era Deemed to be University, Dehradun, working on embodied AI and robotics."

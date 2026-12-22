@@ -303,6 +303,25 @@ section + section { margin-top: 2.6rem; }
 .profile img.photo { aspect-ratio: 2 / 3; }
 .profile { max-width: 170px; }
 @media (max-width: 767px) { .profile { width: 40%; max-width: 150px; } }
-/* name in Hindi, next to the English name */
-.name-hi { display: block; margin-top: .35rem; font-family: "Noto Sans Devanagari", "Nirmala UI", "Mangal", sans-serif;
-  font-size: 1.35rem; font-weight: 400; color: var(--text-light); letter-spacing: 0; }
+
+/* ── phone layout: compact header (name + photo side by side) ── */
+@media (max-width: 767px) {
+  .wrap { padding-top: 1.5rem; }
+  #about { display: grid; grid-template-columns: minmax(0, 1fr) 96px; column-gap: 18px; align-items: center; }
+  #about .about { display: contents; }
+  #about .name { grid-column: 1; grid-row: 1; align-self: end; font-size: 1.85rem; line-height: 1.15; margin: 0; }
+  #about .desc { grid-column: 1; grid-row: 2; align-self: start; font-size: 14px; line-height: 1.45; margin: .45rem 0 0; }
+  #about .profile { grid-column: 2; grid-row: 1 / 3; width: 96px; max-width: none; margin: 0; }
+  #about .profile img.photo { width: 96px; height: 128px; aspect-ratio: auto; object-fit: cover; object-position: 50% 20%; border-radius: 8px; }
+  #about .bio { grid-column: 1 / -1; margin-top: 1.4rem; padding-top: 1.2rem; border-top: 1px solid var(--divider); }
+  .bio p { font-size: 16px; line-height: 1.65; margin-bottom: .9rem; }
+  .tags { gap: .35rem; margin: .4rem 0 1rem; }
+  .tags li { font-size: 12.5px; padding: .38rem .55rem; }
+  .bio .social { justify-content: space-between; max-width: 340px; margin: 0 auto; padding-top: .3rem; gap: 0; }
+  .social a { font-size: 1.55rem; padding: .3rem; }
+  section + section { margin-top: 2.2rem; }
+  .news li { grid-template-columns: minmax(0, 1fr); gap: .15rem; padding: .6rem 0; }
+  .news li + li { border-top: 1px solid var(--divider); }
+  .news time { font-size: 13px; }
+  .pub-title { font-size: 16px; line-height: 1.4; }
+}

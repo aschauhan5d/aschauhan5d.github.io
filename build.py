@@ -576,7 +576,7 @@ else:
     og_html = ""
 
 cv = find_file("cv.pdf", "CV.pdf")
-cv_html = f'<a href="{cv}" target="_blank" rel="noopener">CV</a> / ' if cv else ""
+cv_html = f'<a href="{cv}" target="_blank" rel="noopener">CV</a>&nbsp;/ ' if cv else ""
 
 doc = INDEX.read_text(encoding="utf-8")
 doc = replace_block(doc, "PHOTO", photo_html)

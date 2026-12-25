@@ -134,7 +134,7 @@ def cache_bust(page):
     def ver(name):
         f = ROOT / "assets" / name
         return hashlib.md5(f.read_bytes()).hexdigest()[:8] if f.exists() else "1"
-    return re.sub(r'(assets/(style\.css|home\.css|theme\.js))(\?v=\w+)?',
+    return re.sub(r'(assets/(style\.css|home\.css|classic\.css|theme\.js))(\?v=\w+)?',
                   lambda m: f"{m.group(1)}?v={ver(m.group(2))}", page)
 
 
@@ -451,37 +451,34 @@ def pub_abbr(p):
 
 
 def pub_html(p):
-    link = p.get("pdf") or p.get("arxiv") or p.get("doi") or p.get("project")
-    title = (f'<a class="pub-title" href="{esc(link)}" target="_blank" rel="noopener">{esc(p["title"])}</a>'
-             if link else f'<span class="pub-title">{esc(p["title"])}</span>')
-    venue = f'<em>{esc(p.get("venue", ""))}</em>' if p.get("venue") else ""
+    """One paper, classic academic style: bold title, authors, venue, then Abstract / BibTeX / DOI links."""
+    venue = esc(p.get("venue", ""))
     if p.get("year"):
         venue = f"{venue}, {esc(str(p['year']))}" if venue else esc(str(p["year"]))
-    award = f'<div class="pub-award">{esc(p["award"])}</div>' if p.get("award") else ""
+    award = f'<span class="pub-note">{esc(p["award"])}</span>' if p.get("award") else ""
     abstract = p.get("abstract") or p.get("tldr") or ""
     uid = re.sub(r"[^a-z0-9]", "", p["title"].lower())[:24]
-    buttons = []
+    links = []
     if abstract:
-        buttons.append(f'<button type="button" data-toggle="abstract" aria-expanded="false" aria-controls="abs-{uid}">Abs</button>')
-    buttons.append(f'<button type="button" data-toggle="bib" aria-expanded="false" aria-controls="bib-{uid}">Bib</button>')
-    buttons += [f'<a href="{esc(p[k])}" target="_blank" rel="noopener">{label}</a>'
-                for k, label in (("pdf", "PDF"), ("arxiv", "arXiv"), ("doi", "DOI"), ("code", "Code"),
-                                 ("project", "Website"), ("slides", "Slides"), ("poster", "Poster"))
-                if p.get(k) and p[k] != "#"]
+        links.append(f'<button type="button" data-toggle="abstract" aria-expanded="false" aria-controls="abs-{uid}">Abstract</button>')
+    links.append(f'<button type="button" data-toggle="bib" aria-expanded="false" aria-controls="bib-{uid}">BibTeX</button>')
+    links += [f'<a href="{esc(p[k])}" target="_blank" rel="noopener">{label}</a>'
+              for k, label in (("pdf", "PDF"), ("arxiv", "arXiv"), ("doi", "DOI"), ("code", "Code"),
+                               ("project", "Project"), ("slides", "Slides"), ("poster", "Poster"))
+              if p.get(k) and p[k] != "#"]
     bib = esc(p.get("bibtex") or make_bibtex(p))
-    preview = (f'<img class="pub-preview" src="{esc(p["image"])}" alt="" loading="lazy" />' if p.get("image") else "")
+    thumb = (f'<div class="pub-thumb"><img src="{esc(p["image"])}" alt="" loading="lazy" /></div>' if p.get("image") else "")
     return f"""
-      <article class="pub" data-type="{pub_type_of(p)}">
-        <div class="pub-abbr"><abbr class="badge" title="{esc(p.get('venue', ''))}">{esc(pub_abbr(p))}</abbr>{preview}</div>
+      <div class="pub{' has-thumb' if thumb else ''}">{thumb}
         <div class="pub-body">
-          {title}
-          <div class="pub-authors">{bold_me(p.get("authors", ""))}</div>
-          <div class="pub-venue">{venue}</div>{award}
-          <div class="pub-links">{"".join(buttons)}</div>
+          <span class="pub-title">{esc(p["title"])}</span>
+          <span class="pub-authors">{bold_me(p.get("authors", ""))}</span>
+          <span class="pub-venue">{venue}</span>{award}
+          <span class="pub-links">{' / '.join(links)}</span>
           {f'<div class="pub-box abstract" id="abs-{uid}" hidden>{inline_md(abstract)}</div>' if abstract else ""}
           <div class="pub-box bib" id="bib-{uid}" hidden><pre class="bibtex">{bib}</pre></div>
         </div>
-      </article>"""
+      </div>"""
 
 
 def pub_type_of(p):
@@ -509,7 +506,7 @@ if pubs:
     pubs_html = "".join(pub_html(p) for p in pubs)
 else:
     pubs_html = """
-      <div class="empty-card">Papers will appear here as they are published — see also my <a href="https://orcid.org/0009-0005-3507-6499" target="_blank" rel="noopener">ORCID</a> record.</div>"""
+      <p class="pub-more">Papers will appear here as they are published — see also my <a href="https://orcid.org/0009-0005-3507-6499" target="_blank" rel="noopener">ORCID</a> record.</p>"""
 
 
 # ── news (news.md + blog posts) ──────────────────────────────────────────
@@ -525,8 +522,8 @@ for p in posts:
                      f'New blog post: <a href="blog/{p["slug"]}/">{esc(p["title"])}</a>'))
 news.sort(key=lambda x: x[0], reverse=True)
 news = news[:10]  # keep the list short; oldest items drop off
-news_html = "".join(f'\n        <li><time>{label}</time><span>{text}</span></li>' for _, label, text in news) \
-    or '\n        <li><time></time><span>No news yet.</span></li>'
+news_html = "".join(f'\n        <tr><td class="news-date">{label}</td><td>{text}</td></tr>' for _, label, text in news) \
+    or '\n        <tr><td class="news-date"></td><td>No news yet.</td></tr>'
 
 
 # ── research projects ────────────────────────────────────────────────────
@@ -579,9 +576,7 @@ else:
     og_html = ""
 
 cv = find_file("cv.pdf", "CV.pdf")
-cv_html = (f'<a href="{cv}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" '
-           'stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 '
-           '2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>CV</a>') if cv else ""
+cv_html = f'<a href="{cv}" target="_blank" rel="noopener">CV</a> / ' if cv else ""
 
 doc = INDEX.read_text(encoding="utf-8")
 doc = replace_block(doc, "PHOTO", photo_html)

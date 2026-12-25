@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 
 <head>
   <meta charset="UTF-8" />
@@ -9,8 +9,7 @@
     content="Abhishek Singh Chauhan is a research scholar and machine learning researcher at Graphic Era Deemed to be University, Dehradun, working on embodied vision AI and autonomous vehicles." />
   <meta name="author" content="Abhishek Singh Chauhan" />
   <link rel="canonical" href="https://aschauhan5d.github.io/" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#1c1c1d" media="(prefers-color-scheme: dark)" />
+  <meta name="theme-color" content="#ffffff" />
 
   <meta property="og:type" content="profile" />
   <meta property="og:site_name" content="Abhishek Singh Chauhan" />
@@ -22,13 +21,10 @@
   <meta name="twitter:card" content="summary" />
 
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,300;0,400;0,500;0,700;1,400&family=Roboto+Slab:wght@300;400;500&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" />
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/academicons/1.9.4/css/academicons.min.css" />
-  <link rel="stylesheet" href="assets/home.css?v=161abbf1" />
-  <script src="assets/theme.js?v=6c16a2e4"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.3.2/400.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.3.2/400-italic.css" />
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource/source-serif-4@5.3.2/600.css" />
+  <link rel="stylesheet" href="assets/classic.css?v=d2270c0b" />
 
   <script type="application/ld+json">
   {
@@ -55,92 +51,62 @@
   </script>
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
+<div id="page">
 
-  <!-- ═══════════ TOP BAR ═══════════ -->
-  <header class="nav">
-    <div class="nav-inner">
-      <a class="nav-name" href="#about">Abhishek Singh Chauhan</a>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
-        <span></span><span></span><span></span>
-      </button>
-      <nav class="nav-links" id="nav-links" aria-label="Sections">
-        <a href="#about" class="on">About</a>
-        <a href="#news">News</a>
-        <a href="#publications">Publications</a>
-        <a href="#research" hidden>Projects</a>
-        <a href="#education">Education</a>
-        <a href="#writing" hidden>Blog</a>
-        <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Switch theme">
-          <i class="fa-solid fa-moon icon-moon" aria-hidden="true"></i><i class="fa-solid fa-sun icon-sun" aria-hidden="true"></i>
-        </button>
-      </nav>
+  <header class="header">
+    <div class="header-text">
+      <h1>Abhishek Singh Chauhan</h1>
+      <h3>PhD Research Scholar<br />
+        Department of Computer Application<br />
+        Graphic Era Deemed to be University, Dehradun, India</h3>
+      <p class="links">
+        <a href="mailto:aschauhan5d@gmail.com">aschauhan5d@gmail.com</a><br />
+        <!-- CV:START --><!-- CV:END --><a href="https://scholar.google.com/citations?user=pySsaTEAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a> /
+        <a href="https://orcid.org/0009-0005-3507-6499" target="_blank" rel="noopener">ORCID</a> /
+        <a href="https://www.scopus.com/authid/detail.uri?authorId=61106466800" target="_blank" rel="noopener">Scopus</a> /
+        <a href="https://github.com/aschauhan5d" target="_blank" rel="noopener">GitHub</a> /
+        <a href="https://linkedin.com/in/aschauhan5d" target="_blank" rel="noopener">LinkedIn</a>
+      </p>
     </div>
+    <div class="header-photo"><!-- PHOTO:START --><img class="photo" src="assets/photo.jpg" alt="Photo of Abhishek Singh Chauhan" width="200" height="200" /><!-- PHOTO:END --></div>
   </header>
 
-  <main class="wrap" id="main">
+  <section id="about">
+    <h2>Biography</h2>
+    <p>I am a PhD research scholar in the Department of Computer Application at
+      <a href="https://geu.ac.in/" target="_blank" rel="noopener">Graphic Era Deemed to be University</a>, Dehradun.
+      My research is in <b>embodied AI and robotics</b>: how machines can perceive their surroundings, reason about
+      what they see, and turn that understanding into safe actions, with a focus on <b>autonomous vehicles</b> and
+      <b>vision-language-action (VLA) models</b>.</p>
+    <p>Before my PhD, I completed an MCA in Artificial Intelligence and Machine Learning at UPES, Dehradun, where I
+      worked on deep learning for autonomous vehicles.</p>
+    <p><b>Research interests:</b> embodied AI, robotics, computer vision, autonomous vehicles, vision-language models,
+      vision-language-action models, machine learning.</p>
+  </section>
 
-    <!-- ═══════════ ABOUT ═══════════ -->
-    <section id="about" aria-label="About">
-      <h1 class="name">Abhishek Singh Chauhan</h1>
-      <p class="desc">PhD Research Scholar · Graphic Era Deemed to be University, Dehradun</p>
-
-      <div class="about">
-        <figure class="profile">
-          <!-- PHOTO:START --><img class="photo" src="assets/photo.jpg" alt="Photo of Abhishek Singh Chauhan" width="200" height="200" /><!-- PHOTO:END -->
-        </figure>
-
-        <div class="bio">
-          <p>I am a PhD research scholar in the Department of Computer Application at
-            <a href="https://geu.ac.in/" target="_blank" rel="noopener">Graphic Era Deemed to be University</a>, Dehradun.
-            My research is in <strong>embodied AI and robotics</strong>: how machines can
-            perceive their surroundings, reason about what they see, and turn that understanding into safe actions,
-            with a focus on <strong>autonomous vehicles</strong> and <strong>vision-language-action (VLA) models</strong>.</p>
-          <p>Before my PhD, I completed an MCA in Artificial Intelligence and Machine Learning at UPES, Dehradun, where I
-            worked on deep learning for autonomous vehicles.</p>
-          <ul class="tags" aria-label="Research interests">
-            <li>Embodied AI</li><li>Robotics</li><li>Computer Vision</li><li>Autonomous Vehicles</li>
-            <li>Vision-Language Models</li><li>Vision-Language-Action Models</li><li>Machine Learning</li>
-          </ul>
-        
-          <div class="social" aria-label="Profiles">
-            <a href="mailto:aschauhan5d@gmail.com" title="Email"><i class="fa-solid fa-envelope" aria-hidden="true"></i><span class="sr">Email</span></a>
-            <!-- CV:START --><!-- CV:END -->
-            <a href="https://scholar.google.com/citations?user=pySsaTEAAAAJ&amp;hl=en" target="_blank" rel="noopener" title="Google Scholar"><i class="ai ai-google-scholar" aria-hidden="true"></i><span class="sr">Google Scholar</span></a>
-            <a href="https://orcid.org/0009-0005-3507-6499" target="_blank" rel="noopener" title="ORCID"><i class="ai ai-orcid" aria-hidden="true"></i><span class="sr">ORCID</span></a>
-            <a href="https://www.scopus.com/authid/detail.uri?authorId=61106466800" target="_blank" rel="noopener" title="Scopus"><i class="ai ai-scopus" aria-hidden="true"></i><span class="sr">Scopus</span></a>
-            <a href="https://github.com/aschauhan5d" target="_blank" rel="noopener" title="GitHub"><i class="fa-brands fa-github" aria-hidden="true"></i><span class="sr">GitHub</span></a>
-            <a href="https://linkedin.com/in/aschauhan5d" target="_blank" rel="noopener" title="LinkedIn"><i class="fa-brands fa-linkedin" aria-hidden="true"></i><span class="sr">LinkedIn</span></a>
-          </div>
-        </div>
-      </div>
-
-    </section>
-
-    <!-- ═══════════ NEWS ═══════════ -->
-    <!-- Add items in news.md -->
-    <section id="news" aria-labelledby="news-h">
-      <h2 class="sec" id="news-h">News</h2>
-      <ul class="news">
+  <!-- Add items in news.md -->
+  <section id="news">
+    <h2>News</h2>
+    <table class="news-table">
+      <tbody>
         <!-- NEWS:START -->
-        <li><time>Aug 2026</time><span>Our paper <strong>DualGateNet</strong> on explainable pneumonia detection was published at <a href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">IEEE CHANDICON 2026</a>, Chandigarh.</span></li>
-        <li><time>2026</time><span>Started my PhD at Graphic Era Deemed to be University, Dehradun, working on embodied AI and robotics.</span></li>
+        <tr><td class="news-date">Aug 2026</td><td>Our paper <strong>DualGateNet</strong> on explainable pneumonia detection was published at <a href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">IEEE CHANDICON 2026</a>, Chandigarh.</td></tr>
+        <tr><td class="news-date">2026</td><td>Started my PhD at Graphic Era Deemed to be University, Dehradun, working on embodied AI and robotics.</td></tr>
         <!-- NEWS:END -->
-      </ul>
-    </section>
+      </tbody>
+    </table>
+  </section>
 
-    <!-- ═══════════ PUBLICATIONS ═══════════ -->
-    <!-- Filled automatically from ORCID; extra papers / details go in publications.md -->
-    <section id="publications" aria-labelledby="pub-h">
-      <h2 class="sec" id="pub-h">Publications<span class="sec-count">1 paper</span></h2>
-      <!-- PUBLICATIONS:START -->
-      <article class="pub" data-type="conference">
-        <div class="pub-abbr"><abbr class="badge" title="IEEE CHANDICON, Chandigarh, India">CHANDICON</abbr></div>
+  <!-- Papers come from ORCID automatically; publications.md adds or corrects details -->
+  <section id="publications">
+    <h2>Publications</h2>
+    <!-- PUBLICATIONS:START -->
+      <div class="pub">
         <div class="pub-body">
-          <a class="pub-title" href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">DualGateNet: Explainable Pneumo 16 L Hybrid SE-ResNet50 and Vision Transformer Learnable Fusion</a>
-          <div class="pub-authors"><span class="me">Abhishek Singh Chauhan</span>, <a href="https://scholar.google.com/citations?user=Ny9wUiIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Varsha Mittal</a></div>
-          <div class="pub-venue"><em>IEEE CHANDICON, Chandigarh, India</em>, 2026</div>
-          <div class="pub-links"><button type="button" data-toggle="abstract" aria-expanded="false" aria-controls="abs-dualgatenetexplainablepn">Abs</button><button type="button" data-toggle="bib" aria-expanded="false" aria-controls="bib-dualgatenetexplainablepn">Bib</button><a href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">DOI</a></div>
+          <span class="pub-title">DualGateNet: Explainable Pneumo 16 L Hybrid SE-ResNet50 and Vision Transformer Learnable Fusion</span>
+          <span class="pub-authors"><span class="me">Abhishek Singh Chauhan</span>, <a href="https://scholar.google.com/citations?user=Ny9wUiIAAAAJ&amp;hl=en" target="_blank" rel="noopener">Varsha Mittal</a></span>
+          <span class="pub-venue">IEEE CHANDICON, Chandigarh, India, 2026</span>
+          <span class="pub-links"><button type="button" data-toggle="abstract" aria-expanded="false" aria-controls="abs-dualgatenetexplainablepn">Abstract</button> / <button type="button" data-toggle="bib" aria-expanded="false" aria-controls="bib-dualgatenetexplainablepn">BibTeX</button> / <a href="https://doi.org/10.1109/CHANDICON70877.2026.11767777" target="_blank" rel="noopener">DOI</a></span>
           <div class="pub-box abstract" id="abs-dualgatenetexplainablepn" hidden>Automated pneumonia detection from chest radiographs (CXRs) is clinically critical yet challenging. CNNs capture local texture patterns effectively while Vision Transformers (ViTs) model global dependencies; neither alone provides the complementary insight needed for reliable clinical deployment. We present DualGateNet, a dual-branch architecture fusing an SE-ResNet50 CNN branch with a ViT-B/16 branch via a learnable softmax fusion gate (α, β), α + β = 1, learned entirely from data. Explainability is delivered through a dual-stream XAI pipeline: Grad-CAM++ on the CNN branch and Attention Rollout on the ViT branch. A novel Cross-Branch Consistency Loss (λ = 0.1) aligns both saliency streams spatially during training. On the Kermany dataset (5,856 images), DualGateNet achieves 87.98% accuracy and AUC-ROC 0.9673 (weighted F1 0.8745), outperforming all CNN-only baselines on AUC (ResNet50 0.9330, DenseNet121 0.9414, EfficientNetB0 0.9428) and standalone ViT-B/16 (0.9592). The learned gate converges to α_CNN = 0.5399, β_ViT = 0.4601. At Youden&#x27;s J threshold (0.9722), accuracy reaches 93.27% with sensitivity 0.9718 and specificity 0.8675.</div>
           <div class="pub-box bib" id="bib-dualgatenetexplainablepn" hidden><pre class="bibtex">@inproceedings{chauhan2026dualgatenet,
   title     = {DualGateNet: Explainable Pneumo 16 L Hybrid SE-ResNet50 and Vision Transformer Learnable Fusion},
@@ -151,112 +117,73 @@
   doi       = {10.1109/CHANDICON70877.2026.11767777}
 }</pre></div>
         </div>
-      </article>
+      </div>
       <!-- PUBLICATIONS:END -->
-    </section>
+  </section>
 
-    <!-- ═══════════ PROJECTS ═══════════ -->
-    <section id="research" hidden aria-labelledby="research-h">
-      <h2 class="sec" id="research-h">Projects</h2>
-      <!-- RESEARCH:START --><!-- RESEARCH:END -->
-    </section>
+  <section id="research" hidden>
+    <h2>Projects</h2>
+    <!-- RESEARCH:START --><!-- RESEARCH:END -->
+  </section>
 
-    <!-- ═══════════ EDUCATION ═══════════ -->
-    <section id="education" aria-labelledby="edu-h">
-      <h2 class="sec" id="edu-h">Education</h2>
-      <ul class="edu">
-        <li>
-          <img class="edu-logo" src="assets/logos/geu.png" alt="Graphic Era Deemed to be University logo" width="52" height="52" />
-          <div class="edu-text">
-            <div class="edu-title">Ph.D., Computer Application (Embodied AI and Robotics)</div>
-            <div class="edu-sub">Graphic Era Deemed to be University, Dehradun, India</div>
-          </div>
-          <div class="edu-when">2026 – present</div>
-        </li>
-        <li>
-          <img class="edu-logo" src="assets/logos/upes.png" alt="UPES logo" width="52" height="52" />
-          <div class="edu-text">
-            <div class="edu-title">Master of Computer Applications (MCA), Artificial Intelligence and Machine Learning</div>
-            <div class="edu-sub">UPES, Dehradun, India</div>
-          </div>
-          <div class="edu-when">2025</div>
-        </li>
-      </ul>
-    </section>
+  <section id="education">
+    <h2>Education</h2>
+    <table class="news-table edu-table">
+      <tbody>
+        <tr><td class="news-date">2026 – present</td>
+          <td><b>Ph.D., Computer Application (Embodied AI and Robotics)</b><br />
+            Graphic Era Deemed to be University, Dehradun, India</td></tr>
+        <tr><td class="news-date">2025</td>
+          <td><b>Master of Computer Applications (MCA), Artificial Intelligence and Machine Learning</b><br />
+            UPES, Dehradun, India</td></tr>
+      </tbody>
+    </table>
+  </section>
 
-    <!-- ═══════════ BLOG ═══════════ -->
-    <section id="writing" hidden aria-labelledby="writing-h">
-      <h2 class="sec" id="writing-h">Blog</h2>
-      <ul class="posts">
-        <!-- POSTS:START -->
+  <section id="writing" hidden>
+    <h2>Blog</h2>
+    <ul class="posts">
+      <!-- POSTS:START -->
         <li>No posts yet.</li>
         <!-- POSTS:END -->
-      </ul>
-    </section>
-  </main>
+    </ul>
+  </section>
 
-  <footer class="footer">
-    <div class="footer-inner">
-      <span>© Copyright <span id="year">2026</span> Abhishek Singh Chauhan. Design based on <a href="https://github.com/alshedivat/al-folio" target="_blank" rel="noopener">al-folio</a>.</span>
-      <span><!-- UPDATED:START -->Last updated December 2026<!-- UPDATED:END --><span class="visits" id="visits" hidden></span></span>
-    </div>
+  <footer id="footer">
+    <!-- UPDATED:START -->Last updated December 2026<!-- UPDATED:END --><span id="visits" hidden></span>
   </footer>
 
-  <script>
-    document.getElementById('year').textContent = new Date().getFullYear();
+</div>
 
-    // phone menu
-    const navBtn = document.getElementById('nav-toggle'), navLinks = document.getElementById('nav-links');
-    navBtn.addEventListener('click', () => {
-      const open = navLinks.classList.toggle('open');
-      navBtn.setAttribute('aria-expanded', open);
+<script>
+  // Abstract / BibTeX links open their box (one at a time per paper)
+  document.querySelectorAll('.pub-links [data-toggle]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const pub = btn.closest('.pub'), box = pub.querySelector('.' + btn.dataset.toggle);
+      const willOpen = box.hidden;
+      pub.querySelectorAll('.pub-box').forEach(b => b.hidden = true);
+      pub.querySelectorAll('[data-toggle]').forEach(b => b.setAttribute('aria-expanded', false));
+      box.hidden = !willOpen; btn.setAttribute('aria-expanded', willOpen);
     });
-    navLinks.querySelectorAll('a').forEach(a => a.addEventListener('click', () => {
-      navLinks.classList.remove('open'); navBtn.setAttribute('aria-expanded', false);
-    }));
+  });
+  document.querySelectorAll('pre.bibtex').forEach(pre => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'bib-copy'; b.textContent = 'copy';
+    const text = pre.textContent;
+    b.onclick = () => {
+      const done = () => { b.textContent = 'copied'; setTimeout(() => b.textContent = 'copy', 1500); };
+      if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
+    };
+    pre.prepend(b);
+  });
 
-    // highlight the section you are reading
-    const links = [...document.querySelectorAll('.nav-links a:not([hidden])')];
-    const sections = links.map(a => document.querySelector(a.getAttribute('href')));
-    function updateNav() {
-      const y = window.scrollY + 90;
-      let cur = 0;
-      sections.forEach((s, i) => { if (s && y >= s.offsetTop) cur = i; });
-      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) cur = sections.length - 1;
-      links.forEach((a, i) => a.classList.toggle('on', i === cur));
-    }
-    window.addEventListener('scroll', updateNav, { passive: true });
-    updateNav();
-
-    // ABS / BIB buttons open their box (one at a time per paper)
-    document.querySelectorAll('.pub-links [data-toggle]').forEach(btn => {
-      btn.addEventListener('click', () => {
-        const pub = btn.closest('.pub'), box = pub.querySelector('.' + btn.dataset.toggle);
-        const willOpen = box.hidden;
-        pub.querySelectorAll('.pub-box').forEach(b => b.hidden = true);
-        pub.querySelectorAll('[data-toggle]').forEach(b => b.setAttribute('aria-expanded', false));
-        box.hidden = !willOpen; btn.setAttribute('aria-expanded', willOpen);
-      });
-    });
-    document.querySelectorAll('pre.bibtex').forEach(pre => {
-      const b = document.createElement('button');
-      b.type = 'button'; b.className = 'bib-copy'; b.textContent = 'copy';
-      const text = pre.textContent;
-      b.onclick = () => {
-        const done = () => { b.textContent = 'copied ✓'; setTimeout(() => b.textContent = 'copy', 1500); };
-        if (navigator.clipboard) navigator.clipboard.writeText(text).then(done, () => {});
-        else { const r = document.createRange(); r.selectNodeContents(pre); getSelection().removeAllRanges(); getSelection().addRange(r); document.execCommand('copy'); done(); }
-      };
-      pre.prepend(b);
-    });
-
-    // Visitor count shown in the footer (appears once GoatCounter is set up)
-    fetch('https://aschauhan5d.goatcounter.com/counter/TOTAL.json')
-      .then(r => r.ok ? r.json() : Promise.reject())
-      .then(d => { const el = document.getElementById('visits'); el.textContent = d.count + ' visits'; el.hidden = false; })
-      .catch(() => {});
-  </script>
-  <!-- Visitor counter (GoatCounter: free, no cookies). Stats: https://aschauhan5d.goatcounter.com -->
-  <script data-goatcounter="https://aschauhan5d.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+  // Visitor count in the footer (GoatCounter)
+  fetch('https://aschauhan5d.goatcounter.com/counter/TOTAL.json')
+    .then(r => r.ok ? r.json() : Promise.reject())
+    .then(d => { const el = document.getElementById('visits'); el.textContent = ' · ' + d.count + ' visits'; el.hidden = false; })
+    .catch(() => {});
+</script>
+<!-- Visitor counter (GoatCounter: free, no cookies). Stats: https://aschauhan5d.goatcounter.com -->
+<script data-goatcounter="https://aschauhan5d.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
